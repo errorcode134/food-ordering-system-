@@ -1,8 +1,11 @@
 package model;
 
+// SRP: in Assignment 4 the Cart stored items, calculated the total AND printed
+// the cart to the console (displayCart). Printing/display now belongs to the
+// GUI classes; the Cart only stores items and calculates the total.
 public class Cart {
     private String cartID;
-    private MenuItem[] items;
+    private MenuItem[] items; // composition: a Cart has MenuItems (array)
     private int itemCount;
 
     public Cart(String cartID) {
@@ -16,20 +19,26 @@ public class Cart {
     public int getItemCount() { return itemCount; }
     public MenuItem[] getItems() { return items; }
 
-    public void addItem(MenuItem item) {
+    // Returns true when the item was actually added (GUI shows the message).
+    public boolean addItem(MenuItem item) {
         if (item != null && item.checkAvailability() && itemCount < items.length) {
             items[itemCount] = item;
             itemCount++;
-            System.out.println(item.getItemName() + " added to cart.");
-        } else {
-            System.out.println("Item cannot be added.");
+            return true;
         }
+        return false;
     }
 
-    public void addItem(MenuItem item, int quantity) {
+    // Method overloading: add the same item several times.
+    public int addItem(MenuItem item, int quantity) {
+        int added = 0;
         if (quantity > 0) {
-            for (int i = 0; i < quantity && itemCount < items.length; i++) addItem(item);
+            for (int i = 0; i < quantity; i++) {
+                if (addItem(item)) added++;
+                else break;
+            }
         }
+        return added;
     }
 
     public void removeItem(MenuItem item) {
@@ -49,17 +58,8 @@ public class Cart {
         return total;
     }
 
-    public int countAvailable(MenuItem[] menu) {
-        int count = 0;
-        for (int i = 0; i < menu.length; i++) {
-            if (menu[i] != null && menu[i].checkAvailability()) count++;
-        }
-        return count;
-    }
-
-    public void displayCart() {
-        if (itemCount == 0) System.out.println("Your cart is empty.");
-        for (int i = 0; i < itemCount; i++) System.out.println((i + 1) + ". " + items[i]);
-        System.out.println("Cart total: Rs. " + calculateTotal());
+    public void clear() {
+        for (int i = 0; i < itemCount; i++) items[i] = null;
+        itemCount = 0;
     }
 }

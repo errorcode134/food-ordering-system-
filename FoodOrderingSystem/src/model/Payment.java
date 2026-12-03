@@ -1,5 +1,8 @@
 package model;
 
+// SRP: in Assignment 4 this class stored payment data AND processed payments
+// (processOnlinePayment / processCOD / refundPayment). Processing now lives in
+// the service-layer PaymentProcessor classes; Payment is only the data record.
 public class Payment {
     private String paymentID;
     private double amount;
@@ -21,27 +24,4 @@ public class Payment {
     public void setMethod(String method) { this.method = method; }
     public String getStatus() { return status; }
     public void setStatus(String status) { this.status = status; }
-
-    public boolean processOnlinePayment() {
-        if (amount > 0) {
-            status = "Paid";
-            System.out.println("Online payment successful.");
-            return true;
-        }
-        status = "Failed";
-        return false;
-    }
-
-    public void processCOD() {
-        status = "Pay on Delivery";
-        System.out.println("Cash on Delivery selected.");
-    }
-
-    public boolean refundPayment() {
-        if (status.equals("Paid")) {
-            status = "Refunded";
-            return true;
-        }
-        return false;
-    }
 }

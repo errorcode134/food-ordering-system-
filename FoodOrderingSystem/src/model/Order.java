@@ -7,14 +7,19 @@ public class Order implements StatusUpdatable {
     private String orderStatus;
     private double totalAmount;
     private String deliveryAddress;
-    private Payment payment;
+    private int itemCount;
+    private Payment payment; // composition: an Order has a Payment
 
-    public Order(String orderID, double totalAmount, String deliveryAddress) {
+    // DIP (model level): the Payment is passed in by the caller instead of the
+    // Order hard-coding how a payment is created and processed internally.
+    public Order(String orderID, double totalAmount, String deliveryAddress,
+                 int itemCount, Payment payment) {
         this.orderID = orderID;
         this.totalAmount = totalAmount;
         this.deliveryAddress = deliveryAddress;
+        this.itemCount = itemCount;
         this.orderStatus = "Received";
-        this.payment = new Payment("PAY-" + orderID, totalAmount, "COD");
+        this.payment = payment;
     }
 
     public String getOrderID() { return orderID; }
@@ -25,20 +30,23 @@ public class Order implements StatusUpdatable {
     public void setTotalAmount(double totalAmount) { this.totalAmount = totalAmount; }
     public String getDeliveryAddress() { return deliveryAddress; }
     public void setDeliveryAddress(String deliveryAddress) { this.deliveryAddress = deliveryAddress; }
+    public int getItemCount() { return itemCount; }
+    public void setItemCount(int itemCount) { this.itemCount = itemCount; }
     public Payment getPayment() { return payment; }
+    public void setPayment(Payment payment) { this.payment = payment; }
 
     public void confirmOrder() {
         orderStatus = "Confirmed";
-        System.out.println("Order confirmed.");
     }
 
-    public void cancelOrder() {
+    // Returns true when the cancellation was allowed, so the GUI can show the
+    // correct message (Assignment 4 only printed to the console).
+    public boolean cancelOrder() {
         if (orderStatus.equals("Received") || orderStatus.equals("Confirmed")) {
             orderStatus = "Cancelled";
-            System.out.println("Order cancelled.");
-        } else {
-            System.out.println("This order can no longer be cancelled.");
+            return true;
         }
+        return false;
     }
 
     @Override

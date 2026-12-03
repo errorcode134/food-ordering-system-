@@ -27,8 +27,11 @@ public class Customer extends User {
     public String getPreferredPayment() { return preferredPayment; }
     public void setPreferredPayment(String preferredPayment) { this.preferredPayment = preferredPayment; }
 
-    public Order placeOrder(Cart cart) {
-        return new Order("ORD-" + System.currentTimeMillis(), cart.calculateTotal(), deliveryAddress);
+    // The Payment is supplied by the caller (created by the service layer),
+    // so Customer does not decide how payments are processed.
+    public Order placeOrder(String orderID, Cart cart, Payment payment) {
+        return new Order(orderID, cart.calculateTotal(), deliveryAddress,
+                cart.getItemCount(), payment);
     }
 
     public String trackOrder(String orderID) {
