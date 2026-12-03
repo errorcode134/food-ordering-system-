@@ -1,7 +1,7 @@
 # Food Ordering System — Final Project (Assignment 5)
 
-**Student:** [YOUR NAME]
-**Registration No:** [YOUR REG NO]
+**Student:** Zaid khalid
+**Registration No:** 23I-6111
 **Course:** Software Design & Analysis
 
 A desktop food ordering application written in Java. For the final assignment the
